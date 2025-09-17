@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Pesquisa PTS</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .tab-menu {
+            display: flex;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .tab-menu button {
+            background-color: #f1f1f1;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: 0.3s;
+            border-radius: 5px 5px 0 0;
+        }
+        .tab-menu button:hover {
+            background-color: #ddd;
+        }
+        .tab-menu button.active {
+            background-color: #fff;
+            border-bottom: 2px solid #007bff;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .form-section {
+            margin-bottom: 20px;
+        }
+        .form-section h3 {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .yes-no-radio input {
+            margin-right: 5px;
+        }
+        .yes-no-radio label {
+            display: inline-block;
+            font-weight: normal;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .pdf-button-container {
+            margin-top: 20px;
+            text-align: right;
+            display: none; /* Esconde o botão por padrão */
+        }
+        .pdf-button-container button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .pdf-button-container button:hover {
+            background-color: #218838;
+        }
+        .add-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .filho-item {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container" id="form-to-pdf">
+    <h2>Formulário de Pesquisa PTS</h2>
+    <div class="tab-menu">
+        <button class="tab-button active" onclick="openTab(event, 'dados-pessoais')">Dados Pessoais</button>
+        <button class="tab-button" onclick="openTab(event, 'familia')">Dados Familiares</button>
+        <button class="tab-button" onclick="openTab(event, 'social-saude')">Social e Saúde</button>
+    </div>
+
+    <div id="dados-pessoais" class="tab-content active">
+        <div class="form-section">
+            <h3>Informações Básicas</h3>
+            <div class="form-group">
+                <label for="nome-completo">NOME COMPLETO:</label>
+                <input type="text" id="nome-completo" name="nome-completo">
+            </div>
+            <div class="form-group">
+                <label for="data-nascimento">DATA DE NASCIMENTO:</label>
+                <input type="text" id="data-nascimento" name="data-nascimento" placeholder="dd/mm/aaaa">
+            </div>
+            <div class="form-group">
+                <label>É PTS (maior de 60 anos)?</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="pts-sim" name="pts-maior-60" value="Sim">
+                    <label for="pts-sim">Sim</label>
+                    <input type="radio" id="pts-nao" name="pts-maior-60" value="Não">
+                    <label for="pts-nao">Não</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="familia" class="tab-content">
+        <div class="form-section">
+            <h3>Núcleo Familiar</h3>
+            <div class="form-group">
+                <label for="mae-nome">PRIMEIRO NOME DA MÃE:</label>
+                <input type="text" id="mae-nome" name="mae-nome">
+                <div class="yes-no-radio">
+                    <label>Faleceu:</label>
+                    <input type="radio" id="mae-faleceu-sim" name="mae-faleceu" value="Sim">
+                    <label for="mae-faleceu-sim">Sim</label>
+                    <input type="radio" id="mae-faleceu-nao" name="mae-faleceu" value="Não">
+                    <label for="mae-faleceu-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="pai-nome">PRIMEIRO NOME DO PAI:</label>
+                <input type="text" id="pai-nome" name="pai-nome">
+                <div class="yes-no-radio">
+                    <label>Faleceu:</label>
+                    <input type="radio" id="pai-faleceu-sim" name="pai-faleceu" value="Sim">
+                    <label for="pai-faleceu-sim">Sim</label>
+                    <input type="radio" id="pai-faleceu-nao" name="pai-faleceu" value="Não">
+                    <label for="pai-faleceu-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>CASADO (A) OU JÁ FOI CASADO (A):</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="casado-sim" name="casado" value="Sim">
+                    <label for="casado-sim">Sim</label>
+                    <input type="radio" id="casado-nao" name="casado" value="Não">
+                    <label for="casado-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="conjugue-nome">PRIMEIRO NOME DO(A) CÔNJUGE:</label>
+                <input type="text" id="conjugue-nome" name="conjugue-nome">
+                <div class="yes-no-radio">
+                    <label>Faleceu:</label>
+                    <input type="radio" id="conjugue-faleceu-sim" name="conjugue-faleceu" value="Sim">
+                    <label for="conjugue-faleceu-sim">Sim</label>
+                    <input type="radio" id="conjugue-faleceu-nao" name="conjugue-faleceu" value="Não">
+                    <label for="conjugue-faleceu-nao">Não</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-section">
+            <h3>Filhos</h3>
+            <div class="form-group">
+                <label>TEM FILHOS:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="filhos-sim" name="tem-filhos" value="Sim">
+                    <label for="filhos-sim">Sim</label>
+                    <input type="radio" id="filhos-nao" name="tem-filhos" value="Não">
+                    <label for="filhos-nao">Não</label>
+                </div>
+            </div>
+            <div id="filhos-area">
+                <div class="filho-item">
+                    <label for="filho-1-nome">PRIMEIRO NOME DO(A) FILHO(A) 1:</label>
+                    <input type="text" id="filho-1-nome" name="filho-1-nome">
+                    <div class="yes-no-radio">
+                        <label>Faleceu:</label>
+                        <input type="radio" id="filho-1-faleceu-sim" name="filho-1-faleceu" value="Sim">
+                        <label for="filho-1-faleceu-sim">Sim</label>
+                        <input type="radio" id="filho-1-faleceu-nao" name="filho-1-faleceu" value="Não">
+                        <label for="filho-1-faleceu-nao">Não</label>
+                    </div>
+                    <label for="filho-1-idade">Idade:</label>
+                    <input type="number" id="filho-1-idade" name="filho-1-idade">
+                    <label for="filho-1-relacao">Relação:</label>
+                    <select id="filho-1-relacao" name="filho-1-relacao">
+                        <option value="boa">Boa</option>
+                        <option value="ruim">Ruim</option>
+                        <option value="conflituosa">Conflituosa</option>
+                    </select>
+                </div>
+            </div>
+            <button class="add-button" onclick="addFilho()">Adicionar outro filho</button>
+        </div>
+    </div>
+
+    <div id="social-saude" class="tab-content">
+        <div class="form-section">
+            <h3>Condições de Vida e Saúde</h3>
+            <div class="form-group">
+                <label for="atividades">ATIVIDADES (Igreja/Esportes/Externas) e relação:</label>
+                <input type="text" id="atividades" name="atividades" placeholder="Ex: Gosta de ir à igreja, boa relação com o grupo.">
+            </div>
+            <div class="form-group">
+                <label for="doencas">DOENÇAS:</label>
+                <input type="text" id="doencas" name="doencas" placeholder="Ex: Hipertensão, Diabetes tipo 2">
+            </div>
+            <div class="form-group">
+                <label for="comodos">QUANTOS CÔMODOS NA CASA:</label>
+                <input type="number" id="comodos" name="comodos">
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Avaliação de Risco (Sim ou Não)</h3>
+            <div class="form-group">
+                <label>ACAMADA(O):</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="acamado-sim" name="acamado" value="Sim">
+                    <label for="acamado-sim">Sim</label>
+                    <input type="radio" id="acamado-nao" name="acamado" value="Não">
+                    <label for="acamado-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Deficiência física:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="deficiencia-sim" name="deficiencia" value="Sim">
+                    <label for="deficiencia-sim">Sim</label>
+                    <input type="radio" id="deficiencia-nao" name="deficiencia" value="Não">
+                    <label for="deficiencia-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Baixas condições de saneamento e/ou higiene:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="saneamento-sim" name="saneamento" value="Sim">
+                    <label for="saneamento-sim">Sim</label>
+                    <input type="radio" id="saneamento-nao" name="saneamento" value="Não">
+                    <label for="saneamento-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Risco para desnutrição:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="desnutricao-sim" name="desnutricao" value="Sim">
+                    <label for="desnutricao-sim">Sim</label>
+                    <input type="radio" id="desnutricao-nao" name="desnutricao" value="Não">
+                    <label for="desnutricao-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Uso de drogas lícitas e ilícitas:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="drogas-sim" name="drogas" value="Sim">
+                    <label for="drogas-sim">Sim</label>
+                    <input type="radio" id="drogas-nao" name="drogas" value="Não">
+                    <label for="drogas-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Desemprego:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="desemprego-sim" name="desemprego" value="Sim">
+                    <label for="desemprego-sim">Sim</label>
+                    <input type="radio" id="desemprego-nao" name="desemprego" value="Não">
+                    <label for="desemprego-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Doença Crônica:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="doenca-cronica-sim" name="doenca-cronica" value="Sim">
+                    <label for="doenca-cronica-sim">Sim</label>
+                    <input type="radio" id="doenca-cronica-nao" name="doenca-cronica" value="Não">
+                    <label for="doenca-cronica-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Violência Familiar:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="violencia-sim" name="violencia" value="Sim">
+                    <label for="violencia-sim">Sim</label>
+                    <input type="radio" id="violencia-nao" name="violencia" value="Não">
+                    <label for="violencia-nao">Não</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Analfabetismo:</label>
+                <div class="yes-no-radio">
+                    <input type="radio" id="analfabetismo-sim" name="analfabetismo" value="Sim">
+                    <label for="analfabetismo-sim">Sim</label>
+                    <input type="radio" id="analfabetismo-nao" name="analfabetismo" value="Não">
+                    <label for="analfabetismo-nao">Não</label>
+                </div>
+            </div>
+        </div>
+        <div class="pdf-button-container" id="pdf-button-container">
+            <button onclick="generatePDF()">Gerar PDF</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let filhoCount = 1;
+
+    function openTab(evt, tabName) {
+        let i, tabcontent, tabbuttons;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tabbuttons = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tabbuttons.length; i++) {
+            tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+        
+        const pdfButtonContainer = document.getElementById('pdf-button-container');
+        if (tabName === 'social-saude') {
+            pdfButtonContainer.style.display = 'block';
+        } else {
+            pdfButtonContainer.style.display = 'none';
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelector('.tab-button').click();
+    });
+
+    function addFilho() {
+        filhoCount++;
+        const filhosArea = document.getElementById('filhos-area');
+        const novoFilho = document.createElement('div');
+        novoFilho.className = 'filho-item';
+        novoFilho.innerHTML = `
+            <label for="filho-${filhoCount}-nome">PRIMEIRO NOME DO(A) FILHO(A) ${filhoCount}:</label>
+            <input type="text" id="filho-${filhoCount}-nome" name="filho-${filhoCount}-nome">
+            <div class="yes-no-radio">
+                <label>Faleceu:</label>
+                <input type="radio" id="filho-${filhoCount}-faleceu-sim" name="filho-${filhoCount}-faleceu" value="Sim">
+                <label for="filho-${filhoCount}-faleceu-sim">Sim</label>
+                <input type="radio" id="filho-${filhoCount}-faleceu-nao" name="filho-${filhoCount}-faleceu" value="Não">
+                <label for="filho-${filhoCount}-faleceu-nao">Não</label>
+            </div>
+            <label for="filho-${filhoCount}-idade">Idade:</label>
+            <input type="number" id="filho-${filhoCount}-idade" name="filho-${filhoCount}-idade">
+            <label for="filho-${filhoCount}-relacao">Relação:</label>
+            <select id="filho-${filhoCount}-relacao" name="filho-${filhoCount}-relacao">
+                <option value="boa">Boa</option>
+                <option value="ruim">Ruim</option>
+                <option value="conflituosa">Conflituosa</option>
+            </select>
+        `;
+        filhosArea.appendChild(novoFilho);
+    }
+    
+    function areAllFieldsFilled() {
+        let allFieldsFilled = true;
+        
+        document.querySelectorAll('.form-container input[type="text"], .form-container input[type="number"], .form-container select').forEach(field => {
+            if (field.value.trim() === '') {
+                allFieldsFilled = false;
+            }
+        });
+
+        document.querySelectorAll('.form-container .yes-no-radio').forEach(radioGroup => {
+            const groupName = radioGroup.querySelector('input').name;
+            if (!document.querySelector(`input[name="${groupName}"]:checked`)) {
+                allFieldsFilled = false;
+            }
+        });
+
+        return allFieldsFilled;
+    }
+
+    function clearAllFields() {
+        document.querySelectorAll('.form-container input[type="text"], .form-container input[type="number"]').forEach(field => {
+            field.value = '';
+        });
+        document.querySelectorAll('.form-container select').forEach(field => {
+            field.selectedIndex = 0;
+        });
+        document.querySelectorAll('.form-container input[type="radio"]:checked').forEach(radio => {
+            radio.checked = false;
+        });
+
+        // Remove filhos adicionados dinamicamente, exceto o primeiro
+        const filhosArea = document.getElementById('filhos-area');
+        while (filhosArea.children.length > 1) {
+            filhosArea.removeChild(filhosArea.lastChild);
+        }
+        filhoCount = 1;
+    }
+
+    function generatePDF() {
+        if (!areAllFieldsFilled()) {
+            alert('Por favor, preencha todos os campos do formulário antes de gerar o PDF.');
+            return;
+        }
+
+        const nomeCompleto = document.getElementById('nome-completo').value;
+        const dataNascimento = document.getElementById('data-nascimento').value;
+        const ptsMaior60 = document.querySelector('input[name="pts-maior-60"]:checked')?.value || 'Não informado';
+        
+        const maeNome = document.getElementById('mae-nome').value;
+        const maeFaleceu = document.querySelector('input[name="mae-faleceu"]:checked')?.value || 'Não informado';
+        const paiNome = document.getElementById('pai-nome').value;
+        const paiFaleceu = document.querySelector('input[name="pai-faleceu"]:checked')?.value || 'Não informado';
+        const casado = document.querySelector('input[name="casado"]:checked')?.value || 'Não informado';
+        const conjugueNome = document.getElementById('conjugue-nome').value;
+        const conjugueFaleceu = document.querySelector('input[name="conjugue-faleceu"]:checked')?.value || 'Não informado';
+        const temFilhos = document.querySelector('input[name="tem-filhos"]:checked')?.value || 'Não informado';
+        
+        const filhosData = [];
+        for (let i = 1; i <= filhoCount; i++) {
+            const nome = document.getElementById(`filho-${i}-nome`)?.value || '';
+            const idade = document.getElementById(`filho-${i}-idade`)?.value || '';
+            const relacao = document.getElementById(`filho-${i}-relacao`)?.value || '';
+            const faleceu = document.querySelector(`input[name="filho-${i}-faleceu"]:checked`)?.value || 'Não informado';
+            if (nome.trim() !== '' || idade.trim() !== '') {
+                 filhosData.push({ nome, idade, relacao, faleceu });
+            }
+        }
+        
+        const atividades = document.getElementById('atividades').value;
+        const doencas = document.getElementById('doencas').value;
+        const comodos = document.getElementById('comodos').value;
+        
+        const acamado = document.querySelector('input[name="acamado"]:checked')?.value || 'Não informado';
+        const deficiencia = document.querySelector('input[name="deficiencia"]:checked')?.value || 'Não informado';
+        const saneamento = document.querySelector('input[name="saneamento"]:checked')?.value || 'Não informado';
+        const desnutricao = document.querySelector('input[name="desnutricao"]:checked')?.value || 'Não informado';
+        const drogas = document.querySelector('input[name="drogas"]:checked')?.value || 'Não informado';
+        const desemprego = document.querySelector('input[name="desemprego"]:checked')?.value || 'Não informado';
+        const doencaCronica = document.querySelector('input[name="doenca-cronica"]:checked')?.value || 'Não informado';
+        const violencia = document.querySelector('input[name="violencia"]:checked')?.value || 'Não informado';
+        const analfabetismo = document.querySelector('input[name="analfabetismo"]:checked')?.value || 'Não informado';
+
+        let filhosHtml = '';
+        if (filhosData.length > 0) {
+            filhosHtml = `
+                <h3 style="margin-top: 20px;">Filhos</h3>
+                <p><strong>Tem filhos:</strong> ${temFilhos}</p>
+            `;
+            filhosData.forEach(filho => {
+                filhosHtml += `<p><strong>Nome:</strong> ${filho.nome} | <strong>Idade:</strong> ${filho.idade} | <strong>Relação:</strong> ${filho.relacao} | <strong>Faleceu:</strong> ${filho.faleceu}</p>`;
+            });
+        }
+        
+        const pdfContent = `
+            <div style="padding: 20px; font-family: Arial, sans-serif;">
+                <h1 style="text-align: center; color: #333;">Relatório de Pesquisa PTS</h1>
+                
+                <h2 style="color: #007bff;">Dados Pessoais</h2>
+                <p><strong>Nome Completo:</strong> ${nomeCompleto}</p>
+                <p><strong>Data de Nascimento:</strong> ${dataNascimento}</p>
+                <p><strong>É PTS (maior de 60 anos)?</strong> ${ptsMaior60}</p>
+                
+                <hr style="border: 1px solid #ddd; margin: 20px 0;">
+
+                <h2 style="color: #007bff;">Dados Familiares</h2>
+                <p><strong>Primeiro nome da mãe:</strong> ${maeNome} | <strong>Faleceu:</strong> ${maeFaleceu}</p>
+                <p><strong>Primeiro nome do pai:</strong> ${paiNome} | <strong>Faleceu:</strong> ${paiFaleceu}</p>
+                <p><strong>Casado(a) ou já foi casado(a):</strong> ${casado}</p>
+                <p><strong>Primeiro nome do(a) cônjuge:</strong> ${conjugueNome} | <strong>Faleceu:</strong> ${conjugueFaleceu}</p>
+                ${filhosHtml}
+                
+                <hr style="border: 1px solid #ddd; margin: 20px 0;">
+                
+                <h2 style="color: #007bff;">Condições de Vida e Saúde</h2>
+                <p><strong>Atividades (Igreja/Esportes/Externas) e relação:</strong> ${atividades}</p>
+                <p><strong>Doenças:</strong> ${doencas}</p>
+                <p><strong>Quantos cômodos na casa:</strong> ${comodos}</p>
+                
+                <hr style="border: 1px solid #ddd; margin: 20px 0;">
+
+                <h2 style="color: #007bff;">Avaliação de Risco (Sim ou Não)</h2>
+                <p><strong>Acamada(o):</strong> ${acamado}</p>
+                <p><strong>Deficiência física:</strong> ${deficiencia}</p>
+                <p><strong>Baixas condições de saneamento e/ou higiene:</strong> ${saneamento}</p>
+                <p><strong>Risco para desnutrição:</strong> ${desnutricao}</p>
+                <p><strong>Uso de drogas lícitas e ilícitas:</string> ${drogas}</p>
+                <p><strong>Desemprego:</strong> ${desemprego}</p>
+                <p><strong>Doença Crônica:</strong> ${doencaCronica}</p>
+                <p><strong>Violência Familiar:</strong> ${violencia}</p>
+                <p><strong>Analfabetismo:</strong> ${analfabetismo}</p>
+            </div>
+        `;
+
+        const options = {
+            margin: [10, 10, 20, 10],
+            filename: 'relatorio-pts.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().from(pdfContent).set(options).save().then(() => {
+            setTimeout(clearAllFields, 2000); 
+        });
+    }
+</script>
+
+</body>
+</html>
